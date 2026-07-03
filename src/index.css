@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ *
+ * SwiftShip design tokens
+ * A logistics identity: deep navy surfaces + a fresh teal accent.
+ * ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Menlo', monospace;
+
+  /* Teal — primary accent / CTAs */
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #042f2e;
+
+  /* Ink — navy neutrals for surfaces & text */
+  --color-ink-50: #f4f6fb;
+  --color-ink-100: #e7ebf5;
+  --color-ink-200: #ccd6e8;
+  --color-ink-300: #a3b3d1;
+  --color-ink-400: #6f85ac;
+  --color-ink-500: #4c6089;
+  --color-ink-600: #3a4b6d;
+  --color-ink-700: #2f3c58;
+  --color-ink-800: #1d2740;
+  --color-ink-900: #131a2e;
+  --color-ink-950: #0b0f1c;
+
+  --shadow-card: 0 1px 2px rgb(11 15 28 / 0.04), 0 8px 24px -12px rgb(11 15 28 / 0.18);
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ink-50 text-ink-800 font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Components
+ * ------------------------------------------------------------------ */
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg
+      px-4 py-2.5 text-sm font-semibold transition-all duration-150 outline-none
+      focus-visible:ring-2 focus-visible:ring-brand-500/50 disabled:cursor-not-allowed
+      disabled:opacity-50 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-brand-500 text-white shadow-sm hover:bg-brand-600;
+  }
+  .btn-dark {
+    @apply bg-ink-900 text-white hover:bg-ink-800;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ink-600 hover:bg-ink-100;
+  }
+  .btn-outline {
+    @apply border border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50;
+  }
+  .btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-100 bg-white shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-sm
+      text-ink-900 placeholder-ink-400 transition-colors outline-none
+      focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium
+      text-ink-300 transition-colors hover:bg-white/5 hover:text-white;
+  }
+  .nav-link-active {
+    @apply bg-brand-500/15 text-white;
+  }
+}
+
+@layer utilities {
+  .grid-hero {
+    background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.06) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+  .grid-light {
+    background-image: linear-gradient(rgb(19 26 46 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(19 26 46 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .animate-marquee {
+    animation: marquee 34s linear infinite;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-truck {
+    animation: truckMove 4.5s ease-in-out infinite;
+  }
+  @keyframes truckMove {
+    0%, 100% { left: 8%; }
+    50% { left: 62%; }
+  }
+}
